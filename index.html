@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="Meowkodza Social — Discord, YouTube, TikTok, Twitch and EasyDonate.">
+<meta property="og:title" content="Meowkodza Social">
+<meta property="og:description" content="All my socials in one place.">
+<meta property="og:image" content="hush.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Meowkodza Social</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#080611;color:#fff}
+body{min-height:100svh;margin:0;display:grid;place-items:center;padding:clamp(12px,2.6vw,38px);overflow-x:hidden;background:radial-gradient(ellipse at 16% 38%,#452054 0%,transparent 45%),radial-gradient(ellipse at 84% 75%,#15385a 0%,transparent 44%),#080611}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 5px,#caa8f113 6px 7px)}
+main{position:relative;width:min(1320px,100%);min-height:min(690px,calc(100svh - 76px));display:grid;grid-template-columns:1.04fr 1fr;isolation:isolate;overflow:hidden;border:1px solid #b572e98c;background:linear-gradient(125deg,#1d132c,#0f0b1b 57%,#19132c);box-shadow:0 0 45px #9834c83b,inset 0 0 28px #a064e126}
+main::before,main::after{content:"";position:absolute;z-index:5;pointer-events:none;width:86px;height:86px;border-color:#f4a4ff;border-style:solid;border-width:3px 0 0 3px;top:0;left:0;filter:drop-shadow(0 0 7px #d57aff)}
+main::after{top:auto;left:auto;bottom:0;right:0;border-width:0 3px 3px 0;border-color:#7be0ff}
+.character{position:relative;overflow:hidden;min-width:0;min-height:100%;background:#150d23}
+.character-img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:49% center;transform:scale(1.015);animation:portrait 10s ease-in-out infinite alternate}
+.character::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 70%,#120d20 100%),linear-gradient(0deg,#130c26 0%,transparent 32%),radial-gradient(ellipse at 28% 40%,#cd63ff28,transparent 70%)}
+.panel{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,60px) clamp(22px,4.4vw,64px) clamp(26px,4vw,54px) clamp(22px,3.2vw,48px);z-index:2}
+h1{margin:0 0 clamp(22px,3vh,34px);text-align:center;line-height:.98;text-transform:uppercase;font-style:italic;font-size:clamp(30px,4.2vw,62px);letter-spacing:-.06em;font-weight:950;color:#f8e8ff;text-shadow:0 2px 0 #8854b6,0 0 24px #d260ff66;white-space:nowrap}
+h1 span{display:block;font-size:.33em;font-style:normal;letter-spacing:.64em;margin-top:14px;padding-left:.64em;color:#e7a9ff;text-shadow:0 0 12px #b04fff}
+.links{display:grid;gap:12px}
+.social{--accent:#a687ff;--aura:#a687ff5c;position:relative;min-width:0;min-height:68px;display:flex;align-items:center;gap:19px;padding:10px 22px;overflow:hidden;isolation:isolate;text-decoration:none;color:#f6edff;background:linear-gradient(105deg,#2c1f4c88,#171125e8 58%,#2a20497f);border:1px solid var(--accent);border-radius:3px 16px 3px 16px;box-shadow:0 0 14px var(--aura),inset 0 0 15px #a47be711;transition:transform .2s,background .2s,box-shadow .2s;outline-offset:4px}
+.social::before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(108deg,transparent 35%,var(--aura) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 6s ease-in-out infinite;pointer-events:none}
+.social::after{content:"";position:absolute;bottom:0;left:18%;height:2px;width:64%;background:linear-gradient(90deg,transparent,var(--accent),transparent);filter:drop-shadow(0 0 5px var(--accent));animation:glow 3s ease-in-out infinite;pointer-events:none}
+.social:hover,.social:focus-visible{transform:translateY(-2px);box-shadow:0 0 29px var(--aura),inset 0 0 18px var(--aura);background:linear-gradient(110deg,#3e255d,#1d1334 70%);outline-color:var(--accent)}
+.social:active{transform:scale(.985)}
+.logo-wrap{width:49px;height:49px;flex:0 0 49px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 9px var(--aura))}
+.logo{display:block;max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;position:relative;z-index:1}
+.label{font-size:clamp(17px,2vw,24px);font-weight:800;letter-spacing:.065em;font-style:italic;text-transform:uppercase}
+.discord{--accent:#a397ff;--aura:#9274ff75}.discord .logo{animation:float 2.9s ease-in-out infinite}
+.youtube{--accent:#ff82b6;--aura:#ff579b66}.youtube .logo{animation:heartbeat 3.5s ease-in-out infinite}
+.tiktok{--accent:#7ae4ff;--aura:#47ccef69}.tiktok .logo{animation:chromatic 4.5s ease-in-out infinite}
+.twitch{--accent:#c18cff;--aura:#9b64ff77}.twitch .logo{animation:twitchmove 3.8s ease-in-out infinite}
+.easydonate{--accent:#92c6ff;--aura:#64a1ff65}.easydonate .logo{border-radius:8px;animation:shine 3.3s ease-in-out infinite}
+.social:nth-child(2)::before{animation-delay:-1s}.social:nth-child(3)::before{animation-delay:-2s}.social:nth-child(4)::before{animation-delay:-3s}.social:nth-child(5)::before{animation-delay:-4s}
+.butterfly{position:absolute;z-index:4;width:35px;height:31px;pointer-events:none;filter:drop-shadow(0 0 8px #e2a1ff);animation:drift 7s ease-in-out infinite}
+.butterfly i{position:absolute;inset:0;animation:wingbeat .7s ease-in-out infinite alternate}
+.butterfly i::before,.butterfly i::after{content:"";position:absolute;top:4%;height:90%;width:50%;background:linear-gradient(140deg,#ffeaff,#ca86ff 52%,#926cff80);clip-path:polygon(0 0,70% 18%,100% 54%,70% 64%,86% 88%,55% 100%,25% 75%,30% 47%);transform-origin:100% 50%}
+.butterfly i::before{left:0;transform:rotate(-17deg)}.butterfly i::after{right:0;transform:scaleX(-1) rotate(-17deg);transform-origin:0 50%}
+.b1{left:8%;top:14%;animation-delay:-2s}.b2{left:34%;bottom:9%;animation-delay:-5s;filter:drop-shadow(0 0 8px #81e4ff)}.b3{left:47%;top:7%;width:23px;height:23px;animation-delay:-3s}
+@keyframes portrait{from{transform:scale(1.015)}to{transform:scale(1.045)}}
+@keyframes float{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg);filter:drop-shadow(0 0 7px #aa8aff)}}
+@keyframes heartbeat{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.13)}85%{transform:scale(1.03)}92%{transform:scale(1.09)}}
+@keyframes chromatic{0%,70%,100%{transform:translateX(0);filter:drop-shadow(0 0 3px #68faff)}76%{transform:translateX(-3px);filter:drop-shadow(3px 0 #ff5eae)}82%{transform:translateX(3px);filter:drop-shadow(-3px 0 #73eaff)}88%{transform:translateX(0)}}
+@keyframes twitchmove{0%,100%{transform:rotate(-5deg) translateY(1px)}50%{transform:rotate(5deg) translateY(-3px);filter:drop-shadow(0 0 8px #b584ff)}}
+@keyframes shine{0%,100%{transform:scale(.98);filter:brightness(1)}50%{transform:scale(1.05);filter:brightness(1.25) drop-shadow(0 0 5px #91dbff)}}
+@keyframes sweep{0%,45%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+@keyframes glow{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes wingbeat{from{transform:scaleX(.42) rotate(-6deg)}to{transform:scaleX(1) rotate(6deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-12deg);opacity:.5}50%{transform:translate(12px,-23px) rotate(13deg);opacity:.94}}
+@media(max-width:780px){
+body{display:block;padding:10px 10px max(12px,env(safe-area-inset-bottom))}
+main{width:min(100%,540px);margin:0 auto;display:block;min-height:0}
+.character{height:clamp(205px,38svh,380px);min-height:0}
+.character-img{object-position:center 28%}
+.character::after{background:linear-gradient(0deg,#120d20,transparent 42%),radial-gradient(ellipse at 32% 26%,#b063ff20,transparent 80%)}
+.panel{margin-top:-22px;padding:0 20px 24px}
+h1{font-size:clamp(30px,8.3vw,45px);margin:0 0 20px;white-space:nowrap}
+h1 span{margin-top:10px}
+.links{gap:10px}
+.social{min-height:59px;padding:8px 16px;gap:13px}
+.logo-wrap{width:42px;height:42px;flex-basis:42px}
+.label{font-size:clamp(16px,4.4vw,20px)}
+.butterfly{width:26px;height:24px}.b1{top:10%;left:7%}.b2{top:26%;left:83%;bottom:auto}.b3{display:none}
+main::before,main::after{width:55px;height:55px}
+}
+@media(min-width:781px) and (max-height:620px){main{min-height:0}.panel{padding-top:22px;padding-bottom:22px}.links{gap:8px}.social{min-height:49px;padding:6px 18px}.logo-wrap{width:35px;height:35px;flex-basis:35px}h1{margin-bottom:16px;font-size:clamp(30px,3.7vw,52px)}h1 span{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="character" aria-label="Hush illustration">
+<img class="character-img" src="hush.webp" alt="Hush">
+</section>
+<section class="panel">
+<h1>Meowkodza<span>Social</span></h1>
+<nav class="links" aria-label="Social media">
+<a class="social discord" href="https://discord.gg/QNhGgb26" target="_blank" rel="noopener noreferrer"><span class="logo-wrap"><img class="logo" src="logos/discord.webp" alt=""></span><span class="label">Discord</span></a>
+<a class="social youtube" href="https://youtube.com/@meowkodza?si=hecHylbHACZpCSsW" target="_blank" rel="noopener noreferrer"><span class="logo-wrap"><img class="logo" src="logos/youtube.webp" alt=""></span><span class="label">YouTube</span></a>
+<a class="social tiktok" href="https://www.tiktok.com/@meowkodza?_r=1&amp;_t=ZS-9ChtexcM6XR" target="_blank" rel="noopener noreferrer"><span class="logo-wrap"><img class="logo" src="logos/tiktok.webp" alt=""></span><span class="label">TikTok</span></a>
+<a class="social twitch" href="https://www.twitch.tv/meowkodza" target="_blank" rel="noopener noreferrer"><span class="logo-wrap"><img class="logo" src="logos/twitch.webp" alt=""></span><span class="label">Twitch</span></a>
+<a class="social easydonate" href="https://ezdn.app/meowkodza" target="_blank" rel="noopener noreferrer"><span class="logo-wrap"><img class="logo" src="logos/easydonate.webp" alt=""></span><span class="label">EasyDonate</span></a>
+</nav>
+</section>
+<span class="butterfly b1" aria-hidden="true"><i></i></span><span class="butterfly b2" aria-hidden="true"><i></i></span><span class="butterfly b3" aria-hidden="true"><i></i></span>
+</main>
+</body>
+</html>
